@@ -403,7 +403,7 @@ function compute(e,mk,ctx){
    else if(s==='H')x='W2';else x='OFF';
    D.why=(isHol?'Holiday':'Week off ('+DWH[dow]+')')+(x!=='OFF'?' — worked this day'+(R.woWorkPay?' (extra pay)':''):'');
   }
-  else if(s===''&&ds>today()){x='FU';D.future=true;D.why='Upcoming day — not counted yet'}
+  else if(s===''&&ds>=today()){x='FU';D.future=true;D.why=ds===today()?'Today — not counted until attendance comes in':'Upcoming day — not counted yet'}
   else if(s===''){x=R.blankAs==='A'?'A':'P';c.blank++;D.blank=true;D.why='No attendance entered → counted as '+(x==='A'?'absent':'present')}
   else if(s==='P'||s==='LT'){
    if(tIn!=null&&hA!=null&&tIn>=hA){x='H';c.lateHalf++;D.lateHalf=true;D.why=`Came at ${tm(tIn)} (${tm(hA)} or later) → half day`}
