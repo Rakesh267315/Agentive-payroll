@@ -1,0 +1,5 @@
+# Payroll data (salaries, attendance) never goes in this repo
+*.json
+_chat.txt
+*.zip
+tests/
